@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root{--ink:#18332c;--muted:#60736d;--green:#21765c;--mint:#e9f5ef;--line:#dfe9e4;--paper:#fff;--bg:#f4f8f5;--orange:#efaa65}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .hero{background:radial-gradient(ellipse at 90% 20%,#367e63 0,#245e4b 32%,#183d34 75%);color:white;padding:42px 20px 88px}
+    .hero-inner{max-width:900px;margin:auto}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:#c6e6d7;font-weight:700}
+    h1{font-size:clamp(28px,5vw,44px);line-height:1.12;max-width:720px;margin:12px 0}.hero p{color:#d9ece3;max-width:670px;margin:0}
+    .wrap{max-width:900px;margin:-52px auto 60px;padding:0 16px}.intro,.section,.actions{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #173b2d0c}
+    .intro{padding:18px 22px;margin-bottom:16px;display:flex;gap:14px;align-items:flex-start}.intro-icon{font-size:23px}.intro p{margin:0;color:var(--muted)}
+    .section{padding:24px;margin:16px 0}.section-head{display:flex;gap:13px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+    .num{width:36px;height:36px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:var(--green);font-weight:800;flex:none}.section h2{font-size:18px;margin:0}.section-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
+    .field{padding:16px 0 12px;border-bottom:1px solid #edf2ef}.field:last-child{border-bottom:0;padding-bottom:0}.label{display:block;font-weight:700;margin-bottom:9px}.required{color:#c75c45}.hint{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:3px}
+    input[type=text],input[type=date],textarea{width:100%;border:1px solid #cad8d1;border-radius:10px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff;outline:none;transition:.15s}
+    input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #21765c1a}textarea{min-height:100px;resize:vertical}
+    .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;transition:.15s}.option:hover{background:#f5faf7;border-color:#a9c9b8}.option:has(input:checked){background:var(--mint);border-color:#7eaf96}.option input{margin:4px 0 0;accent-color:var(--green);flex:none}.other{margin-top:10px;display:none}.other.show{display:block}.scale{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.scale .option{flex:1;justify-content:center;min-width:55px}.scale-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px}
+    .actions{padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.privacy{font-size:12px;color:var(--muted);max-width:500px}.button{border:0;border-radius:11px;background:var(--green);color:white;font:inherit;font-weight:700;font-size:15px;padding:13px 22px;cursor:pointer;white-space:nowrap}.button:hover{background:#185f48}.button:disabled{opacity:.6;cursor:wait}.status{display:none;margin-top:14px;padding:14px 16px;border-radius:10px}.status.show{display:block}.status.success{background:#e6f5ec;color:#1d6949}.status.error{background:#fff0ed;color:#9b392c}.footer{text-align:center;color:#84938d;font-size:12px;padding:26px 0 0}
+    @media(max-width:640px){.hero{padding:32px 18px 76px}.section{padding:18px}.options{grid-template-columns:1fr}.actions{align-items:stretch;flex-direction:column}.button{width:100%}.intro{padding:16px}}
+  </style>
+</head>
+<body>
+  <header class="hero"><div class="hero-inner"><div class="eyebrow">Project brief · Kesehatan digital</div><h1>Rancang solusi kesehatan yang tepat guna.</h1><p>Ceritakan kebutuhan, fitur, dan kesiapan tim agar sesi pendampingan bisa fokus pada langkah yang paling penting.</p></div></header>
+  <main class="wrap">
+    <div class="intro"><div class="intro-icon">📝</div><p>Isi satu kali untuk setiap kelompok. Waktu pengisian sekitar 5–8 menit. Jawaban akan disimpan pada spreadsheet pengelola. Hindari memasukkan data kesehatan pribadi pasien.</p></div>
+    <form id="briefForm">
+      <section class="section"><div class="section-head"><div class="num">01</div><div><h2>Identitas & ketentuan tugas</h2><p>Informasi kelompok dan luaran yang diminta.</p></div></div>
+        <div class="field"><label class="label" for="q1">1. Nama Kelompok / Kelas <span class="required">*</span></label><input id="q1" name="q1" type="text" required maxlength="160" placeholder="Contoh: Kelompok 3 · Kelas A"></div>
+        <div class="field"><label class="label" for="q2">2. Nama Ketua Kelompok & Kontak (WhatsApp) <span class="required">*</span></label><input id="q2" name="q2" type="text" required maxlength="160" placeholder="Nama — nomor WhatsApp"></div>
+        <div class="field"><label class="label" for="q3">3. Batas akhir pengumpulan / presentasi <span class="required">*</span></label><input id="q3" name="q3" type="date" required></div>
+        <div class="field"><span class="label">4. Luaran (deliverables) wajib <span class="required">*</span><span class="hint">Pilih semua yang diminta dosen.</span></span>
+          <div class="options" data-group="q4" data-required="true">
+            <label class="option"><input type="checkbox" value="UI/UX Prototype di Figma"><span>Hanya desain tampilan (UI/UX Prototype di Figma)</span></label><label class="option"><input type="checkbox" value="Website statis"><span>Website statis (informasi tanpa database)</span></label>
+            <label class="option"><input type="checkbox" value="Website dinamis / aplikasi penuh"><span>Website dinamis / aplikasi penuh (input, login, database)</span></label><label class="option"><input type="checkbox" value="Laporan / Dokumentasi proyek"><span>Laporan / Dokumentasi proyek</span></label>
+          </div><input class="other" id="q4_other" type="text" maxlength="300" placeholder="Luaran lainnya">
+        </div>
+      </section>
+      <section class="section"><div class="section-head"><div class="num">02</div><div><h2>Konsep aplikasi & ruang lingkup</h2><p>Tujuan aplikasi dan siapa yang akan menggunakannya.</p></div></div>
+        <div class="field"><label class="label" for="q5">5. Nama aplikasi / website yang direncanakan <span class="required">*</span></label><input id="q5" name="q5" type="text" required maxlength="160" placeholder="Nama produk"></div>
+        <div class="field"><label class="label" for="q6">6. Masalah kesehatan spesifik yang ingin diselesaikan <span class="required">*</span></label><textarea id="q6" name="q6" required maxlength="1500" placeholder="Jelaskan masalah, konteks, dan mengapa perlu solusi digital."></textarea></div>
+        <div class="field"><span class="label">7. Target pengguna utama <span class="required">*</span></span><div class="options" data-group="q7" data-required="true">
+          <label class="option"><input type="checkbox" value="Masyarakat umum"><span>Masyarakat umum</span></label><label class="option"><input type="checkbox" value="Pasien dengan kondisi tertentu"><span>Pasien dengan kondisi tertentu (misalnya ibu hamil, lansia, diabetes)</span></label><label class="option"><input type="checkbox" value="Tenaga kesehatan / Kader kesehatan"><span>Tenaga kesehatan / Kader kesehatan</span></label><label class="option"><input type="checkbox" value="Mahasiswa / Remaja"><span>Mahasiswa / Remaja</span></label>
+        </div><input class="other" id="q7_other" type="text" maxlength="300" placeholder="Target pengguna lainnya"></div>
+        <div class="field"><span class="label">8. Platform prioritas <span class="required">*</span></span><div class="options" data-group="q8" data-required="true">
+          <label class="option"><input type="radio" name="q8" value="Website Desktop & Mobile (Responsive Web)" required><span>Website Desktop & Mobile (Responsive Web)</span></label><label class="option"><input type="radio" name="q8" value="Progressive Web App (PWA)"><span>Progressive Web App (PWA, bisa diinstal seperti aplikasi)</span></label><label class="option"><input type="radio" name="q8" value="Aplikasi Mobile (Android/iOS)"><span>Aplikasi Mobile (Android/iOS)</span></label>
+        </div></div>
+      </section>
+      <section class="section"><div class="section-head"><div class="num">03</div><div><h2>Fitur & alur pengguna</h2><p>Prioritaskan kebutuhan versi pertama yang realistis.</p></div></div>
+        <div class="field"><span class="label">9. Fitur utama MVP untuk versi pertama <span class="required">*</span><span class="hint">Pilih maksimal 4 fitur.</span></span><div class="options" data-group="q9" data-required="true" data-max="4">
+          <label class="option"><input type="checkbox" value="Artikel / Konten Edukasi Kesehatan"><span>Artikel / Konten Edukasi Kesehatan</span></label><label class="option"><input type="checkbox" value="Kalkulator Kesehatan"><span>Kalkulator Kesehatan (BMI, kalori, usia kehamilan)</span></label><label class="option"><input type="checkbox" value="Kuesioner Skrining / Cek Gejala Mandiri"><span>Kuesioner Skrining / Cek Gejala Mandiri</span></label><label class="option"><input type="checkbox" value="Pencatatan Riwayat Kesehatan / Tracking Harian"><span>Pencatatan Riwayat Kesehatan / Tracking Harian</span></label><label class="option"><input type="checkbox" value="Form Konsultasi / Jadwal Temu"><span>Form Konsultasi / Jadwal Temu</span></label><label class="option"><input type="checkbox" value="Login / Registrasi Akun Pengguna"><span>Login / Registrasi Akun Pengguna</span></label><label class="option"><input type="checkbox" value="Dashboard Admin"><span>Dashboard Admin (mengelola konten / data)</span></label>
+        </div><input class="other" id="q9_other" type="text" maxlength="300" placeholder="Fitur lainnya (termasuk dalam batas 4)"></div>
+        <div class="field"><label class="label" for="q10">10. Langkah pengguna dari awal membuka aplikasi sampai selesai (User Flow) <span class="required">*</span><span class="hint">Contoh: Buka web → pilih Cek BMI → isi berat & tinggi → hitung → lihat hasil dan saran.</span></label><textarea id="q10" name="q10" required maxlength="1500" placeholder="Tuliskan alur langkah demi langkah."></textarea></div>
+        <div class="field"><span class="label">11. Apakah aplikasi perlu menyimpan data pengguna secara permanen? <span class="required">*</span></span><div class="options" data-group="q11" data-required="true">
+          <label class="option"><input type="radio" name="q11" value="Ya, data tersimpan dan bisa dilihat kembali" required><span>Ya, data harus tersimpan dan dapat dilihat lagi (butuh backend & database)</span></label><label class="option"><input type="radio" name="q11" value="Tidak, hasil langsung tanpa disimpan"><span>Tidak, hasil cukup ditampilkan langsung tanpa disimpan (frontend saja)</span></label><label class="option"><input type="radio" name="q11" value="Belum yakin, butuh arahan teknis"><span>Belum yakin, butuh arahan teknis</span></label>
+        </div></div>
+      </section>
+      <section class="section"><div class="section-head"><div class="num">04</div><div><h2>Kesiapan desain & konten kesehatan</h2><p>Kondisi desain dan sumber informasi yang akan digunakan.</p></div></div>
+        <div class="field"><span class="label">12. Status desain tampilan (Wireframe / UI Design) <span class="required">*</span></span><div class="options" data-group="q12" data-required="true">
+          <label class="option"><input type="radio" name="q12" value="Sudah punya wireframe / sketsa kasar" required><span>Sudah punya wireframe / sketsa kasar (kertas atau Figma)</span></label><label class="option"><input type="radio" name="q12" value="Sudah ada desain lengkap di Figma"><span>Sudah ada desain lengkap di Figma</span></label><label class="option"><input type="radio" name="q12" value="Baru berupa referensi website / aplikasi lain"><span>Baru berupa referensi website / aplikasi lain</span></label><label class="option"><input type="radio" name="q12" value="Belum membuat desain"><span>Belum membuat desain</span></label>
+        </div></div>
+        <div class="field"><span class="label">13. Apakah materi / rumus medis / artikel sudah disiapkan dari sumber tepercaya? <span class="required">*</span></span><div class="options" data-group="q13" data-required="true">
+          <label class="option"><input type="radio" name="q13" value="Sudah siap lengkap beserta sumber rujukan" required><span>Sudah siap beserta sumber rujukan (Kemenkes, WHO, jurnal, dll.)</span></label><label class="option"><input type="radio" name="q13" value="Masih dalam proses pengumpulan"><span>Masih dalam proses pengumpulan materi</span></label><label class="option"><input type="radio" name="q13" value="Belum disiapkan"><span>Belum disiapkan</span></label>
+        </div></div>
+        <div class="field"><span class="label">14. Data sensitif yang akan diinput pengguna <span class="required">*</span><span class="hint">Jangan tuliskan contoh data pasien nyata pada jawaban.</span></span><div class="options" data-group="q14" data-required="true">
+          <label class="option"><input type="checkbox" value="Tidak ada data pribadi (anonim)"><span>Tidak ada data pribadi (anonim)</span></label><label class="option"><input type="checkbox" value="Nama, usia, jenis kelamin, atau kontak"><span>Nama, usia, jenis kelamin, atau kontak (email / nomor HP)</span></label><label class="option"><input type="checkbox" value="Data kondisi medis / keluhan / hasil skrining"><span>Data kondisi medis / keluhan penyakit / hasil skrining kesehatan</span></label>
+        </div></div>
+      </section>
+      <section class="section"><div class="section-head"><div class="num">05</div><div><h2>Peran tim & kesiapan teknis</h2><p>Kenali kemampuan yang sudah tersedia dan dukungan yang diperlukan.</p></div></div>
+        <div class="field"><span class="label">15. Pengalaman anggota dalam HTML, CSS, JavaScript <span class="required">*</span></span><div class="scale" data-group="q15" data-required="true">
+          <label class="option"><input type="radio" name="q15" value="1" required><span>1</span></label><label class="option"><input type="radio" name="q15" value="2"><span>2</span></label><label class="option"><input type="radio" name="q15" value="3"><span>3</span></label><label class="option"><input type="radio" name="q15" value="4"><span>4</span></label><label class="option"><input type="radio" name="q15" value="5"><span>5</span></label>
+        </div><div class="scale-labels"><span>1 · Belum pernah</span><span>3 · Pernah mencoba dasar</span><span>5 · Terbiasa membuat dari nol</span></div></div>
+        <div class="field"><span class="label">16. Pembagian peran yang sudah ada <span class="required">*</span></span><div class="options" data-group="q16" data-required="true">
+          <label class="option"><input type="checkbox" value="Content & Health Researcher"><span>Content & Health Researcher (materi kesehatan & disclaimer medis)</span></label><label class="option"><input type="checkbox" value="UI/UX Designer"><span>UI/UX Designer (tampilan di Figma)</span></label><label class="option"><input type="checkbox" value="Frontend Developer"><span>Frontend Developer (tampilan kode web)</span></label><label class="option"><input type="checkbox" value="Backend / Database Developer"><span>Backend / Database Developer (data & logika sistem)</span></label><label class="option"><input type="checkbox" value="Quality Assurance / Tester"><span>Quality Assurance / Tester (uji fitur & cari bug)</span></label>
+        </div></div>
+        <div class="field"><span class="label">17. Bantuan teknis yang paling dibutuhkan saat mentoring <span class="required">*</span></span><div class="options" data-group="q17" data-required="true">
+          <label class="option"><input type="checkbox" value="Menyederhanakan ide agar selesai tepat waktu"><span>Menyederhanakan ide agar selesai sebelum deadline</span></label><label class="option"><input type="checkbox" value="Merancang UI/UX di Figma"><span>Merancang tampilan UI/UX di Figma</span></label><label class="option"><input type="checkbox" value="Coding tampilan website (Frontend)"><span>Coding tampilan website (Frontend)</span></label><label class="option"><input type="checkbox" value="Menghubungkan form/data ke Database"><span>Menghubungkan form / data ke database (Firebase / MySQL)</span></label><label class="option"><input type="checkbox" value="Hosting / Deployment"><span>Hosting / Deployment agar bisa diakses lewat link publik</span></label>
+        </div></div>
+      </section>
+      <div class="actions"><div class="privacy">Dengan mengirim formulir, Anda menyetujui jawaban ini digunakan untuk perencanaan proyek dan pendampingan. Jangan masukkan data pribadi pasien.</div><button class="button" id="submitBtn" type="submit">Kirim jawaban <span aria-hidden="true">→</span></button></div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+    <div class="footer">Kuesioner Project Brief & Kesiapan Web Development · Kesehatan Digital</div>
+  </main>
+  <script>
+    document.querySelectorAll('.other').forEach(input=>{
+      const group=input.previousElementSibling; if(!group) return;
+      const update=()=>{const checked=[...group.querySelectorAll('input[type=checkbox]')].some(x=>x.checked);input.classList.toggle('show',checked && input.id.endsWith('_other'));};
+      group.addEventListener('change',update); update();
+    });
+    document.querySelectorAll('[data-max]').forEach(group=>group.addEventListener('change',e=>{
+      const selected=group.querySelectorAll('input:checked'); if(selected.length>Number(group.dataset.max)){e.target.checked=false; showStatus('Maksimal '+group.dataset.max+' pilihan untuk fitur MVP.',false);}
+    }));
+    function showStatus(message,ok){const box=document.getElementById('status');box.textContent=message;box.className='status show '+(ok?'success':'error');box.scrollIntoView({behavior:'smooth',block:'center'});}
+    document.getElementById('briefForm').addEventListener('submit',event=>{
+      event.preventDefault(); const form=event.currentTarget;
+      for(const group of form.querySelectorAll('[data-required=true]')){
+        const selected=group.querySelectorAll('input:checked').length;
+        if(!selected){group.scrollIntoView({behavior:'smooth',block:'center'});showStatus('Lengkapi pertanyaan pilihan yang wajib diisi.',false);return;}
+      }
+      const data=new FormData(form); const answers={};
+      for(let i=1;i<=17;i++){
+        const key='q'+i, values=[...form.querySelectorAll('[name="'+key+'"]:checked')].map(x=>x.value);
+        if(values.length) answers[String(i)]=values;
+      }
+      ['4','7','9'].forEach(n=>{const el=document.getElementById('q'+n+'_other');if(el&&el.value.trim())answers[n]=(answers[n]||[]).concat('Lainnya: '+el.value.trim());});
+      // Text and date fields are not checkable controls.
+      [1,2,3,5,6,10].forEach(i=>answers[String(i)]=document.getElementById('q'+i).value.trim());
+      const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Mengirim…';
+      google.script.run.withSuccessHandler(()=>{form.reset();document.querySelectorAll('.other').forEach(x=>x.classList.remove('show'));btn.disabled=false;btn.innerHTML='Kirim jawaban <span aria-hidden="true">→</span>';showStatus('Terima kasih! Jawaban kelompok Anda berhasil disimpan.',true);window.scrollTo({top:document.querySelector('.hero').offsetHeight,behavior:'smooth'});})
+        .withFailureHandler(err=>{btn.disabled=false;btn.innerHTML='Kirim jawaban <span aria-hidden="true">→</span>';showStatus('Jawaban belum tersimpan. '+(err&&err.message?err.message:'Silakan coba lagi.'),false);})
+        .submitResponse({answers});
+    });
+  </script>
+</body>
+</html>
