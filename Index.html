@@ -10,15 +10,15 @@
     .hero{background:radial-gradient(ellipse at 90% 20%,#367e63 0,#245e4b 32%,#183d34 75%);color:white;padding:42px 20px 88px}
     .hero-inner{max-width:900px;margin:auto}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:#c6e6d7;font-weight:700}
     h1{font-size:clamp(28px,5vw,44px);line-height:1.12;max-width:720px;margin:12px 0}.hero p{color:#d9ece3;max-width:670px;margin:0}
-    .wrap{max-width:900px;margin:-52px auto 60px;padding:0 16px}.intro,.section,.actions{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #173b2d0c}
+    .wrap{max-width:900px;margin:-52px auto 60px;padding:0 16px}.intro,.section,.actions{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 14px #173b2d0c}
     .intro{padding:18px 22px;margin-bottom:16px;display:flex;gap:14px;align-items:flex-start}.intro-icon{font-size:23px}.intro p{margin:0;color:var(--muted)}
-    .section{padding:24px;margin:16px 0}.section-head{display:flex;gap:13px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+    .section{padding:24px;margin:16px 0;content-visibility:auto;contain-intrinsic-size:auto 600px}.section-head{display:flex;gap:13px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:8px}
     .num{width:36px;height:36px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:var(--green);font-weight:800;flex:none}.section h2{font-size:18px;margin:0}.section-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
     .field{padding:16px 0 12px;border-bottom:1px solid #edf2ef}.field:last-child{border-bottom:0;padding-bottom:0}.label{display:block;font-weight:700;margin-bottom:9px}.required{color:#c75c45}.hint{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:3px}
-    input[type=text],input[type=date],textarea{width:100%;border:1px solid #cad8d1;border-radius:10px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff;outline:none;transition:.15s}
+    input[type=text],input[type=date],textarea{width:100%;border:1px solid #cad8d1;border-radius:10px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
     input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #21765c1a}textarea{min-height:100px;resize:vertical}
-    .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;transition:.15s}.option:hover{background:#f5faf7;border-color:#a9c9b8}.option:has(input:checked){background:var(--mint);border-color:#7eaf96}.option input{margin:4px 0 0;accent-color:var(--green);flex:none}.other{margin-top:10px;display:none}.other.show{display:block}.scale{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.scale .option{flex:1;justify-content:center;min-width:55px}.scale-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px}
-    .actions{padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.privacy{font-size:12px;color:var(--muted);max-width:500px}.button{border:0;border-radius:11px;background:var(--green);color:white;font:inherit;font-weight:700;font-size:15px;padding:13px 22px;cursor:pointer;white-space:nowrap}.button:hover{background:#185f48}.button:disabled{opacity:.6;cursor:wait}.status{display:none;margin-top:14px;padding:14px 16px;border-radius:10px}.status.show{display:block}.status.success{background:#e6f5ec;color:#1d6949}.status.error{background:#fff0ed;color:#9b392c}.footer{text-align:center;color:#84938d;font-size:12px;padding:26px 0 0}
+    .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;transition:background-color .15s,border-color .15s;touch-action:manipulation}.option:hover{background:#f5faf7;border-color:#a9c9b8}.option:has(input:checked){background:var(--mint);border-color:#7eaf96}.option input{margin:4px 0 0;accent-color:var(--green);flex:none}.other{margin-top:10px;display:none}.other.show{display:block}.scale{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.scale .option{flex:1;justify-content:center;min-width:55px}.scale-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px}
+    .actions{padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.privacy{font-size:12px;color:var(--muted);max-width:500px}.button{border:0;border-radius:11px;background:var(--green);color:white;font:inherit;font-weight:700;font-size:15px;padding:13px 22px;cursor:pointer;white-space:nowrap}.button:hover{background:#185f48}.button:disabled{opacity:.6;cursor:wait}.status{display:none;margin-top:14px;padding:14px 16px;border-radius:10px}.status.show{display:block}.status.success{background:#e6f5ec;color:#1d6949}.status.error{background:#fff0ed;color:#9b392c}.option.checked{background:var(--mint);border-color:#7eaf96}.footer{text-align:center;color:#84938d;font-size:12px;padding:26px 0 0}
     @media(max-width:640px){.hero{padding:32px 18px 76px}.section{padding:18px}.options{grid-template-columns:1fr}.actions{align-items:stretch;flex-direction:column}.button{width:100%}.intro{padding:16px}}
   </style>
 </head>
@@ -85,33 +85,95 @@
     <div class="footer">Kuesioner Project Brief & Kesiapan Web Development · Kesehatan Digital</div>
   </main>
   <script>
-    document.querySelectorAll('.other').forEach(input=>{
+    // ====== PENGATURAN ======
+    // Tempel URL Web App Apps Script (Deploy > Manage deployments > Web app URL, berakhiran /exec)
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx-fCrEz1jMUKJ9fyum5VkBOd9wCsS0-8b9KksGT55Z3SjR9UfIIsRqD175er_Kjjcw/exec';
+    // ========================
+
+    // Opsi "Lainnya" otomatis untuk pertanyaan yang punya kolom isian lain
+    document.querySelectorAll('input.other').forEach(input=>{
       const group=input.previousElementSibling; if(!group) return;
-      const update=()=>{const checked=[...group.querySelectorAll('input[type=checkbox]')].some(x=>x.checked);input.classList.toggle('show',checked && input.id.endsWith('_other'));};
-      group.addEventListener('change',update); update();
+      const lab=document.createElement('label'); lab.className='option';
+      lab.innerHTML='<input type="checkbox" value="__other__"><span>Lainnya</span>';
+      group.appendChild(lab);
+      lab.querySelector('input').addEventListener('change',e=>{input.classList.toggle('show',e.target.checked); if(!e.target.checked) input.value='';});
     });
-    document.querySelectorAll('[data-max]').forEach(group=>group.addEventListener('change',e=>{
-      const selected=group.querySelectorAll('input:checked'); if(selected.length>Number(group.dataset.max)){e.target.checked=false; showStatus('Maksimal '+group.dataset.max+' pilihan untuk fitur MVP.',false);}
-    }));
-    function showStatus(message,ok){const box=document.getElementById('status');box.textContent=message;box.className='status show '+(ok?'success':'error');box.scrollIntoView({behavior:'smooth',block:'center'});}
-    document.getElementById('briefForm').addEventListener('submit',event=>{
-      event.preventDefault(); const form=event.currentTarget;
-      for(const group of form.querySelectorAll('[data-required=true]')){
-        const selected=group.querySelectorAll('input:checked').length;
-        if(!selected){group.scrollIntoView({behavior:'smooth',block:'center'});showStatus('Lengkapi pertanyaan pilihan yang wajib diisi.',false);return;}
-      }
-      const data=new FormData(form); const answers={};
-      for(let i=1;i<=17;i++){
-        const key='q'+i, values=[...form.querySelectorAll('[name="'+key+'"]:checked')].map(x=>x.value);
-        if(values.length) answers[String(i)]=values;
-      }
-      ['4','7','9'].forEach(n=>{const el=document.getElementById('q'+n+'_other');if(el&&el.value.trim())answers[n]=(answers[n]||[]).concat('Lainnya: '+el.value.trim());});
-      // Text and date fields are not checkable controls.
+
+    // Fallback tanpa :has() + batasi maksimal pilihan
+    document.addEventListener('change',e=>{
+      const t=e.target; if(t.type!=='checkbox'&&t.type!=='radio') return;
+      const group=t.closest('[data-group]'); if(!group) return;
+      const max=Number(group.dataset.max||0);
+      if(max && group.querySelectorAll('input:checked').length>max){t.checked=false;showStatus('Maksimal '+max+' pilihan untuk fitur MVP.',false);return;}
+      group.querySelectorAll('.option').forEach(o=>o.classList.toggle('checked',o.querySelector('input').checked));
+    });
+
+    function showStatus(message,ok){
+      const box=document.getElementById('status'); box.textContent=message; box.className='status show '+(ok?'success':'error');
+      box.scrollIntoView({behavior:'auto',block:'center'});
+    }
+
+    // Kumpulkan jawaban: checkbox TIDAK punya atribut name, jadi dibaca per grup (data-group)
+    function collectAnswers(form){
+      const answers={};
+      form.querySelectorAll('[data-group]').forEach(g=>{
+        const n=g.dataset.group.replace('q','');
+        let vals=[...g.querySelectorAll('input:checked')].map(x=>x.value).filter(v=>v!=='__other__');
+        const other=document.getElementById('q'+n+'_other');
+        if(other&&g.querySelector('input[value="__other__"]:checked')&&other.value.trim()) vals.push('Lainnya: '+other.value.trim());
+        answers[n]=vals;
+      });
       [1,2,3,5,6,10].forEach(i=>answers[String(i)]=document.getElementById('q'+i).value.trim());
-      const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Mengirim…';
-      google.script.run.withSuccessHandler(()=>{form.reset();document.querySelectorAll('.other').forEach(x=>x.classList.remove('show'));btn.disabled=false;btn.innerHTML='Kirim jawaban <span aria-hidden="true">→</span>';showStatus('Terima kasih! Jawaban kelompok Anda berhasil disimpan.',true);window.scrollTo({top:document.querySelector('.hero').offsetHeight,behavior:'smooth'});})
-        .withFailureHandler(err=>{btn.disabled=false;btn.innerHTML='Kirim jawaban <span aria-hidden="true">→</span>';showStatus('Jawaban belum tersimpan. '+(err&&err.message?err.message:'Silakan coba lagi.'),false);})
-        .submitResponse({answers});
+      return answers;
+    }
+
+    function sendOnce(payload){
+      if(window.google&&google.script&&google.script.run){ // jika dibuka langsung dari Apps Script
+        return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej).submitResponse(payload));
+      }
+      if(!/^https:\/\/script\.google\.com\//.test(SCRIPT_URL)){
+        const e=new Error('URL Apps Script belum dipasang pada Index.html (SCRIPT_URL).'); e.permanent=true; return Promise.reject(e);
+      }
+      const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),30000);
+      return fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:ctrl.signal,redirect:'follow'})
+        .then(r=>r.json())
+        .then(j=>{ if(!j||!j.ok){const e=new Error((j&&j.error)||'Server menolak data.'); e.permanent=true; throw e;} return j; })
+        .finally(()=>clearTimeout(timer));
+    }
+
+    // Kirim otomatis dengan retry (ID sama => server mencegah data ganda)
+    async function sendWithRetry(payload,onRetry){
+      let lastErr;
+      for(let i=1;i<=3;i++){
+        try{ return await sendOnce(payload); }
+        catch(err){ lastErr=err; if(err&&err.permanent) break; if(i<3){onRetry(i);await new Promise(r=>setTimeout(r,1500*i));} }
+      }
+      throw lastErr;
+    }
+
+    const form=document.getElementById('briefForm'), btn=document.getElementById('submitBtn'), BTN_HTML='Kirim jawaban <span aria-hidden="true">→</span>';
+    let sending=false;
+    form.addEventListener('submit',async event=>{
+      event.preventDefault(); if(sending) return;
+      for(const group of form.querySelectorAll('[data-required=true]')){
+        if(!group.querySelectorAll('input:checked').length){group.scrollIntoView({block:'center'});showStatus('Lengkapi pertanyaan pilihan yang wajib diisi.',false);return;}
+      }
+      for(const o of form.querySelectorAll('input.other.show')){
+        if(!o.value.trim()){o.focus();showStatus('Isi kolom "Lainnya" yang Anda pilih.',false);return;}
+      }
+      sending=true; btn.disabled=true; btn.textContent='Mengirim…';
+      const payload={submissionId:(self.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),answers:collectAnswers(form)};
+      try{
+        await sendWithRetry(payload,n=>{btn.textContent='Mencoba lagi ('+n+')…';});
+        form.reset();
+        document.querySelectorAll('.other').forEach(x=>x.classList.remove('show'));
+        document.querySelectorAll('.option.checked').forEach(x=>x.classList.remove('checked'));
+        showStatus('Terima kasih! Jawaban kelompok Anda berhasil disimpan.',true);
+      }catch(err){
+        showStatus('Jawaban belum tersimpan. '+(err&&err.name==='AbortError'?'Koneksi terlalu lama, silakan coba lagi.':(err&&err.message?err.message:'Silakan coba lagi.')),false);
+      }finally{
+        sending=false; btn.disabled=false; btn.innerHTML=BTN_HTML;
+      }
     });
   </script>
 </body>
